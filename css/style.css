@@ -1,0 +1,750 @@
+/* ==========================================================================
+   Harmoniq VST - Ableton Live 12 / Bitwig Pro Studio Flat Vector Theme
+   Zero Transform Jitter / Zero Flicker Pure State Engine
+   ========================================================================== */
+
+:root {
+  /* Ableton / Bitwig Studio Matte Palette */
+  --ableton-bg-app: #15181d;
+  --ableton-bg-header: #1d2128;
+  --ableton-bg-surface: #222730;
+  --ableton-bg-panel: #282f3a;
+  --ableton-bg-card: #2e3643;
+  --ableton-bg-card-hover: #374151;
+  --ableton-bg-card-active: #3e495b;
+  
+  --ableton-border: #384252;
+  --ableton-border-light: #4b5563;
+  --ableton-border-focus: #2dd4bf;
+
+  --text-main: #f3f4f6;
+  --text-muted: #9ca3af;
+  --text-dim: #6b7280;
+
+  /* Studio Accent Colors (Ableton Vector Colors) */
+  --acc-teal: #2dd4bf;
+  --acc-amber: #fbbf24;
+  --acc-coral: #fb7185;
+  --acc-blue: #60a5fa;
+  --acc-purple: #c084fc;
+  --acc-lime: #a3e635;
+
+  /* Harmonic Functional Flat Badges */
+  --fn-tonic-bg: #134e48;
+  --fn-tonic-fg: #5eead4;
+  --fn-tonic-bd: #2dd4bf;
+
+  --fn-subdom-bg: #78350f;
+  --fn-subdom-fg: #fde68a;
+  --fn-subdom-bd: #f59e0b;
+
+  --fn-dom-bg: #881337;
+  --fn-dom-fg: #fecdd3;
+  --fn-dom-bd: #fb7185;
+
+  --fn-slash-bg: #1e3a8a;
+  --fn-slash-fg: #bfdbfe;
+  --fn-slash-bd: #60a5fa;
+
+  --fn-sec-bg: #4c1d95;
+  --fn-sec-fg: #ddd6fe;
+  --fn-sec-bd: #a78bfa;
+
+  --fn-modal-bg: #701a75;
+  --fn-modal-fg: #f5d0fe;
+  --fn-modal-bd: #e879f9;
+
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--ableton-bg-app);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.vst-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0.35rem 0.5rem;
+  gap: 0.35rem;
+}
+
+/* ==========================================================================
+   1. Top Global Bar
+   ========================================================================== */
+
+.vst-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 38px;
+  background: var(--ableton-bg-header);
+  border: 1px solid var(--ableton-border);
+  border-radius: 4px;
+  padding: 0 0.75rem;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.vst-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.brand-badge {
+  font-size: 0.58rem;
+  font-weight: 800;
+  background: var(--acc-teal);
+  color: #042f2e;
+  padding: 0.1rem 0.3rem;
+  border-radius: 2px;
+  letter-spacing: 0.04em;
+}
+
+.brand-title {
+  font-size: 0.98rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.scale-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  background: rgba(45, 212, 191, 0.12);
+  color: var(--acc-teal);
+  border: 1px solid rgba(45, 212, 191, 0.3);
+  padding: 0.08rem 0.4rem;
+  border-radius: 3px;
+}
+
+.keyboard-play-hint {
+  font-size: 0.65rem;
+  font-weight: 700;
+  background: rgba(251, 191, 36, 0.12);
+  color: var(--acc-amber);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  padding: 0.12rem 0.45rem;
+  border-radius: 3px;
+}
+
+.topbar-center {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.vst-control-group {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.vst-control-group label {
+  font-size: 0.6rem;
+  font-weight: 800;
+  color: var(--text-dim);
+  letter-spacing: 0.05em;
+}
+
+.vst-select {
+  background: var(--ableton-bg-panel);
+  color: var(--text-main);
+  border: 1px solid var(--ableton-border);
+  border-radius: 3px;
+  padding: 0.15rem 0.4rem;
+  font-size: 0.7rem;
+  font-family: inherit;
+  outline: none;
+  cursor: pointer;
+  height: 24px;
+}
+
+.vst-select.highlight {
+  border-color: var(--acc-teal);
+  color: var(--acc-teal);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   2. Main VST Workspace
+   ========================================================================== */
+
+.vst-workspace {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.35rem;
+  min-height: 0;
+}
+
+.vst-section {
+  background: var(--ableton-bg-surface);
+  border: 1px solid var(--ableton-border);
+  border-radius: 4px;
+  padding: 0.45rem 0.65rem;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.section-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.25rem;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.title-left {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.sec-label {
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: var(--acc-teal);
+  letter-spacing: 0.06em;
+}
+
+.sec-hint {
+  font-size: 0.62rem;
+  color: var(--text-dim);
+}
+
+.insert-mode-badge {
+  font-size: 0.62rem;
+  font-weight: 700;
+  background: rgba(45, 212, 191, 0.12);
+  color: var(--acc-teal);
+  border: 1px solid rgba(45, 212, 191, 0.3);
+  padding: 0.06rem 0.4rem;
+  border-radius: 3px;
+}
+
+/* Ableton Flat Transport Bar */
+.timeline-transport-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.transport-group {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.bpm-box { min-width: 80px; }
+.bpm-num { font-family: var(--font-mono); color: var(--acc-teal); font-size: 0.72rem; font-weight: 700; }
+.vst-slider { width: 40px; height: 3px; accent-color: var(--acc-teal); cursor: pointer; }
+
+.vst-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  height: 23px;
+  padding: 0 0.6rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  border-radius: 3px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 0.1s ease;
+}
+
+.vst-btn-play { background: #0f766e; color: #fff; border-color: var(--acc-teal); }
+.vst-btn-play:hover:not(:disabled) { background: #14b8a6; color: #042f2e; }
+.vst-btn-play.playing { background: #22c55e; color: #052e16; border-color: #4ade80; }
+
+.vst-btn-midi {
+  background: #252e3d;
+  color: var(--acc-teal);
+  border: 1px solid rgba(45, 212, 191, 0.4);
+  font-weight: 800;
+}
+.vst-btn-midi:hover {
+  background: rgba(45, 212, 191, 0.2);
+  border-color: var(--acc-teal);
+  color: #fff;
+}
+
+.vst-btn-stop { background: var(--ableton-bg-panel); color: var(--text-muted); border: 1px solid var(--ableton-border); }
+.vst-btn-stop:hover:not(:disabled) { background: var(--ableton-bg-card); color: #fff; }
+.vst-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.timeline-quick-tools {
+  display: flex;
+  gap: 0.2rem;
+}
+
+.tool-btn {
+  background: var(--ableton-bg-panel);
+  color: var(--text-muted);
+  border: 1px solid var(--ableton-border);
+  border-radius: 3px;
+  padding: 0.12rem 0.4rem;
+  font-size: 0.62rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.1s ease;
+}
+.tool-btn:hover { background: var(--ableton-bg-card); color: #fff; }
+.tool-btn.danger:hover { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border-color: #f87171; }
+.tool-btn.accent:hover { background: rgba(45, 212, 191, 0.2); color: var(--acc-teal); border-color: var(--acc-teal); }
+
+/* ==========================================================================
+   Section 1: Progression Timeline Track & Contour Curve Rack
+   ========================================================================== */
+
+.section-timeline {
+  flex: 0 0 auto;
+  gap: 0.3rem;
+}
+
+.timeline-track-pad-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  height: 58px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px;
+}
+
+.timeline-track-pad-wrapper::-webkit-scrollbar { height: 3px; }
+.timeline-track-pad-wrapper::-webkit-scrollbar-thumb { background: var(--ableton-border-light); border-radius: 2px; }
+
+/* Plus Insert Button (Zero Transform Jitter) */
+.btn-insert-plus {
+  flex: 0 0 20px;
+  height: 50px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px dashed var(--ableton-border-light);
+  border-radius: 3px;
+  color: var(--text-dim);
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.1s ease, border-color 0.1s ease;
+}
+
+.btn-insert-plus:hover {
+  background: rgba(45, 212, 191, 0.15);
+  border-color: var(--acc-teal);
+  color: var(--acc-teal);
+}
+
+.btn-insert-plus.active-target {
+  background: rgba(45, 212, 191, 0.25);
+  border-color: var(--acc-teal);
+  border-style: solid;
+  color: #fff;
+}
+
+/* Ableton Flat Pad (Zero Transform Jitter) */
+.timeline-pad {
+  position: relative;
+  flex: 0 0 88px;
+  height: 52px;
+  background: var(--ableton-bg-card);
+  border: 1px solid var(--ableton-border);
+  border-radius: 4px;
+  padding: 0.22rem 0.35rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: background-color 0.1s ease, border-color 0.1s ease;
+}
+
+.timeline-pad:hover {
+  background: var(--ableton-bg-card-hover);
+  border-color: var(--ableton-border-light);
+}
+
+.timeline-pad.selected {
+  border: 1.5px solid var(--acc-teal);
+  background: var(--ableton-bg-card-active);
+}
+
+.timeline-pad.key-triggered {
+  border-color: var(--acc-amber) !important;
+  background: #3f3925 !important;
+}
+
+.pad-step-num {
+  position: absolute;
+  top: 2px;
+  left: 4px;
+  font-size: 0.55rem;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--text-dim);
+}
+
+.btn-pad-remove {
+  position: absolute;
+  top: 1px;
+  right: 3px;
+  background: transparent;
+  border: none;
+  color: var(--text-dim);
+  font-size: 0.75rem;
+  cursor: pointer;
+  line-height: 1;
+}
+.btn-pad-remove:hover { color: #f87171; }
+
+.pad-roman {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--text-muted);
+  margin-top: 0.28rem;
+}
+
+.pad-symbol {
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.pad-tag {
+  align-self: flex-start;
+  font-size: 0.5rem;
+  font-weight: 800;
+  padding: 0.05rem 0.22rem;
+  border-radius: 2px;
+  text-transform: uppercase;
+}
+
+/* Functional Flat Color Badges */
+.tag-tonic, .pad-tag.tonic { background: var(--fn-tonic-bg); color: var(--fn-tonic-fg); border: 1px solid var(--fn-tonic-bd); }
+.tag-subdom, .pad-tag.subdominant { background: var(--fn-subdom-bg); color: var(--fn-subdom-fg); border: 1px solid var(--fn-subdom-bd); }
+.tag-dom, .pad-tag.dominant { background: var(--fn-dom-bg); color: var(--fn-dom-fg); border: 1px solid var(--fn-dom-bd); }
+.tag-slash, .pad-tag.slash { background: var(--fn-slash-bg); color: var(--fn-slash-fg); border: 1px solid var(--fn-slash-bd); }
+.tag-sec, .pad-tag.secondary { background: var(--fn-sec-bg); color: var(--fn-sec-fg); border: 1px solid var(--fn-sec-bd); }
+.tag-modal, .pad-tag.modal { background: var(--fn-modal-bg); color: var(--fn-modal-fg); border: 1px solid var(--fn-modal-bd); }
+
+/* ==========================================================================
+   Contour Curve Editor (Zero Transform Jitter)
+   ========================================================================== */
+
+.curve-rack-container {
+  background: var(--ableton-bg-panel);
+  border: 1px solid var(--ableton-border);
+  border-radius: 4px;
+  padding: 0.25rem 0.45rem;
+}
+
+.curve-editor-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.curve-header { display: flex; justify-content: space-between; align-items: center; }
+.curve-title-box { display: flex; align-items: center; gap: 0.3rem; }
+.curve-icon { font-size: 0.7rem; }
+.curve-title { font-size: 0.62rem; font-weight: 800; color: #fff; letter-spacing: 0.05em; }
+.curve-sub { font-size: 0.58rem; color: var(--text-dim); }
+
+.curve-presets { display: flex; gap: 0.2rem; }
+
+.btn-curve-shape {
+  background: var(--ableton-bg-surface);
+  border: 1px solid var(--ableton-border);
+  color: var(--text-muted);
+  font-size: 0.6rem;
+  font-weight: 700;
+  padding: 0.1rem 0.38rem;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background-color 0.1s ease, border-color 0.1s ease;
+}
+.btn-curve-shape:hover { background: var(--ableton-bg-card); color: var(--acc-teal); border-color: var(--acc-teal); }
+
+.curve-canvas-box {
+  width: 100%;
+  height: 48px;
+  position: relative;
+  background: #14171c;
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid var(--ableton-border);
+}
+
+.curve-svg { width: 100%; height: 100%; display: block; }
+
+.curve-nodes-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.curve-interactive-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: auto;
+  cursor: ns-resize;
+  z-index: 10;
+}
+
+.node-badge-tag {
+  background: #1e242d;
+  border: 1px solid var(--acc-teal);
+  padding: 0.05rem 0.3rem;
+  border-radius: 2px;
+  font-size: 0.58rem;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  display: flex;
+  gap: 0.2rem;
+  white-space: nowrap;
+  margin-bottom: 2px;
+}
+
+.node-badge-tag .badge-num { color: var(--acc-teal); font-weight: 800; }
+.node-badge-tag .badge-inv { color: #fff; font-weight: 700; }
+
+.node-knob-circle {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--acc-teal);
+  border: 1.5px solid #ffffff;
+  transition: background-color 0.1s ease;
+}
+
+.curve-interactive-node:hover .node-knob-circle {
+  background: #5eead4;
+}
+
+/* ==========================================================================
+   Section 2: Suggestion Matrix Grid (Flex Fill)
+   ========================================================================== */
+
+.section-suggestions {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.legend-tags { display: flex; gap: 0.45rem; font-size: 0.6rem; }
+.tag-item { display: flex; align-items: center; gap: 0.2rem; color: var(--text-dim); }
+.tag-item .dot { width: 5px; height: 5px; border-radius: 50%; }
+.tag-item.tonic .dot { background: var(--fn-tonic-bd); }
+.tag-item.subdom .dot { background: var(--fn-subdom-bd); }
+.tag-item.dom .dot { background: var(--fn-dom-bd); }
+.tag-item.slash .dot { background: var(--fn-slash-bd); }
+.tag-item.sec .dot { background: var(--fn-sec-bd); }
+.tag-item.modal .dot { background: var(--fn-modal-bd); }
+
+.vst-pad-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+  gap: 0.35rem;
+  flex: 1;
+  overflow-y: auto;
+  padding: 2px;
+}
+
+.vst-pad-grid::-webkit-scrollbar { width: 3px; }
+.vst-pad-grid::-webkit-scrollbar-thumb { background: var(--ableton-border-light); border-radius: 2px; }
+
+.candidate-pad {
+  background: var(--ableton-bg-card);
+  border: 1px solid var(--ableton-border);
+  border-radius: 4px;
+  padding: 0.4rem 0.5rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.18rem;
+  transition: background-color 0.1s ease, border-color 0.1s ease;
+}
+
+.candidate-pad:hover {
+  background: var(--ableton-bg-card-hover);
+  border-color: var(--ableton-border-light);
+}
+
+.candidate-pad.type-slash:hover { border-color: var(--fn-slash-bd); }
+.candidate-pad.type-standard:hover { border-color: var(--acc-teal); }
+.candidate-pad.type-secondary:hover { border-color: var(--fn-sec-bd); }
+.candidate-pad.type-modal:hover { border-color: var(--fn-modal-bd); }
+
+.cand-header { display: flex; justify-content: space-between; align-items: center; }
+.cand-roman { font-family: var(--font-mono); font-size: 0.65rem; font-weight: 700; color: var(--text-dim); }
+.cand-symbol { font-size: 1.02rem; font-weight: 800; color: #fff; letter-spacing: -0.02em; }
+.cand-relation { font-size: 0.62rem; color: var(--text-muted); line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cand-voicing { font-family: var(--font-mono); font-size: 0.58rem; color: var(--text-dim); }
+
+/* ==========================================================================
+   Section 3: Expanded Chord Inspector Rack (Height: 145px)
+   ========================================================================== */
+
+.vst-bottom-rack {
+  display: grid;
+  grid-template-columns: 1.4fr 1.15fr;
+  gap: 0.35rem;
+  height: 145px;
+  flex-shrink: 0;
+}
+
+.bottom-panel {
+  background: var(--ableton-bg-surface);
+  border: 1px solid var(--ableton-border);
+  border-radius: 4px;
+  padding: 0.4rem 0.65rem;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.2rem; flex-shrink: 0; }
+.panel-title { font-size: 0.62rem; font-weight: 800; color: var(--text-dim); letter-spacing: 0.05em; }
+
+.inversion-controller-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.active-chord-meta { display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.05rem; }
+.meta-chord-name { font-size: 1.05rem; font-weight: 800; color: #fff; }
+.meta-roman { font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-muted); }
+
+.inspector-row { display: flex; align-items: center; gap: 0.3rem; flex-wrap: wrap; }
+.inspector-row-label { font-size: 0.6rem; font-weight: 700; color: var(--text-dim); min-width: 55px; }
+.inversion-btn-row { display: flex; gap: 0.2rem; flex-wrap: wrap; }
+
+.btn-inversion, .btn-tension, .btn-substitute {
+  background: var(--ableton-bg-panel);
+  border: 1px solid var(--ableton-border);
+  color: var(--text-muted);
+  padding: 0.15rem 0.4rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: background-color 0.1s ease, border-color 0.1s ease;
+}
+
+.btn-inversion:hover { background: var(--ableton-bg-card); color: #fff; border-color: var(--acc-teal); }
+.btn-inversion.active { background: rgba(45, 212, 191, 0.2); border-color: var(--acc-teal); color: var(--acc-teal); }
+
+/* Tension Buttons (Amber Accent) */
+.btn-tension { border-color: rgba(251, 191, 36, 0.35); color: #fde68a; }
+.btn-tension:hover { background: rgba(251, 191, 36, 0.2); border-color: var(--acc-amber); color: #fff; }
+.btn-tension.active { background: rgba(251, 191, 36, 0.25); border-color: var(--acc-amber); color: var(--acc-amber); }
+
+/* Substitute Buttons (Purple Accent) */
+.btn-substitute { border-color: rgba(192, 132, 252, 0.35); color: #e9d5ff; }
+.btn-substitute:hover { background: rgba(192, 132, 252, 0.2); border-color: var(--acc-purple); color: #fff; }
+
+/* Piano Roll */
+.piano-legend-compact { display: flex; gap: 0.4rem; font-size: 0.58rem; font-weight: 700; }
+.p-legend.bass { color: var(--acc-coral); }
+.p-legend.chord { color: var(--acc-teal); }
+
+.piano-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.piano-keyboard {
+  display: flex;
+  position: relative;
+  background: #111418;
+  padding: 2px 3px 4px 3px;
+  border-radius: 3px;
+  border: 1px solid var(--ableton-border);
+  height: 78px;
+}
+
+.piano-key.white-key {
+  position: relative;
+  width: 22px;
+  height: 70px;
+  background: #e2e8f0;
+  border: 1px solid #334155;
+  border-radius: 0 0 2px 2px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 2px;
+  cursor: default;
+  z-index: 1;
+}
+
+.white-key .key-label { font-size: 0.5rem; font-weight: 800; color: #64748b; pointer-events: none; }
+
+.piano-key.black-key {
+  position: absolute;
+  right: -8px;
+  top: 0;
+  width: 14px;
+  height: 44px;
+  background: #1e242d;
+  border: 1px solid #000;
+  border-radius: 0 0 2px 2px;
+  z-index: 2;
+}
+
+.white-key.active {
+  background: var(--acc-teal) !important;
+  color: #042f2e !important;
+}
+
+.black-key.active {
+  background: #0f766e !important;
+}
+
+.white-key.bass-active, .black-key.bass-active {
+  background: var(--acc-coral) !important;
+}

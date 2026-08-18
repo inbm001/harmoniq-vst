@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Harmoniq VST - Multi-View Chord & Modal Studio</title>
+  <meta name="description" content="스케일러 3, 5도권 휠, 모듈러 노드 그래프, 피아노 롤 트래커가 결합된 프로페셔널 화성 빌더">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=5">
+  <link rel="stylesheet" href="css/views.css?v=5">
+</head>
+<body>
+  <div class="vst-container">
+    <!-- Top Global Bar (Header & View Switcher) -->
+    <header class="vst-topbar">
+      <div class="topbar-left">
+        <div class="vst-brand">
+          <span class="brand-badge">PRO</span>
+          <h1 class="brand-title">Harmoniq</h1>
+          <span class="scale-tag">C Ionian</span>
+        </div>
+
+        <!-- View Switcher Tabs -->
+        <nav class="vst-view-switcher">
+          <button class="btn-view-tab" data-view="v1" title="Scaler 3 Matrix Grid"><span class="tab-icon">🎛️</span> V1 Matrix</button>
+          <button class="btn-view-tab" data-view="v2" title="6-Axis Harmonic Radial Wheel"><span class="tab-icon">🎡</span> V2 Wheel</button>
+          <button class="btn-view-tab" data-view="v3" title="Max/MSP Modular Cable Graph"><span class="tab-icon">🪢</span> V3 Node Graph</button>
+          <button class="btn-view-tab active" data-view="v4" title="16-Beat DAW Rhythm & Voicing Studio"><span class="tab-icon">🎹</span> V4 Rhythm Studio</button>
+        </nav>
+      </div>
+
+      <div class="topbar-center">
+        <!-- Ableton Live MIDI Export Button -->
+        <button id="btn-export-midi" class="vst-btn vst-btn-midi" title="현재 코드 진행을 Ableton Live용 MIDI 파일(.mid)로 내보내기">
+          <span>💾</span> Export MIDI (.mid)
+        </button>
+
+        <!-- Preset Explorer -->
+        <div class="vst-control-group">
+          <label for="presets-select">PRESETS</label>
+          <select id="presets-select" class="vst-select"></select>
+        </div>
+
+        <!-- 4 Sound Engine Selector -->
+        <div class="vst-control-group">
+          <label for="sound-select">SOUND</label>
+          <select id="sound-select" class="vst-select highlight">
+            <option value="elec_piano">Electric Piano (Rhodes)</option>
+            <option value="piano">Warm Grand Piano</option>
+            <option value="pad">Warm Ambient Pad</option>
+            <option value="synth">Poly Brass Synth</option>
+          </select>
+        </div>
+
+        <!-- Preview Mode Toggle -->
+        <div class="vst-control-group">
+          <label for="preview-mode-select">PREVIEW</label>
+          <select id="preview-mode-select" class="vst-select">
+            <option value="connected">🔗 2-Beat 연결재생</option>
+            <option value="single">🎹 단일 화음만</option>
+            <option value="mute">🔇 무음</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="keyboard-play-hint" title="키보드 숫자 1~8키를 눌러 타임라인 코드를 리듬감 있게 직접 연주하세요!">
+          <span>⌨️ MPC KEY PLAY (1~8)</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Dynamic VST Workspace (Swapped by Tabs) -->
+    <main class="vst-workspace">
+      <!-- ======================================================== -->
+      <!-- VIEW 1: Scaler 3 Matrix Grid View                        -->
+      <!-- ======================================================== -->
+      <div id="view-v1-container" class="vst-view-pane">
+        <!-- Suggestions Grid -->
+        <section class="vst-section section-suggestions">
+          <div class="section-titlebar">
+            <div class="title-left">
+              <span class="sec-label">CHORD SUGGESTIONS MATRIX</span>
+              <span id="target-insertion-mode-label" class="insert-mode-badge">위치: 시작 코드 선택</span>
+            </div>
+            <div class="legend-tags">
+              <span class="tag-item tonic"><span class="dot"></span>토닉</span>
+              <span class="tag-item subdom"><span class="dot"></span>서브도미넌트</span>
+              <span class="tag-item dom"><span class="dot"></span>도미넌트</span>
+              <span class="tag-item slash"><span class="dot"></span>분수/전위</span>
+              <span class="tag-item sec"><span class="dot"></span>세컨더리</span>
+              <span class="tag-item modal"><span class="dot"></span>모달 차용</span>
+            </div>
+          </div>
+          <div id="candidates-grid" class="vst-pad-grid"></div>
+        </section>
+      </div>
+
+      <!-- ======================================================== -->
+      <!-- VIEW 2: 5th Circle Radial Harmonic Wheel View            -->
+      <!-- ======================================================== -->
+      <div id="view-v2-container" class="vst-view-pane active">
+        <!-- Injected by viewWheel.js -->
+      </div>
+
+      <!-- ======================================================== -->
+      <!-- VIEW 3: Modular Node Wire Graph View                     -->
+      <!-- ======================================================== -->
+      <div id="view-v3-container" class="vst-view-pane">
+        <!-- Injected by viewGraph.js -->
+      </div>
+
+      <!-- ======================================================== -->
+      <!-- VIEW 4: Piano-Roll & Contour Tracker View                -->
+      <!-- ======================================================== -->
+      <div id="view-v4-container" class="vst-view-pane">
+        <!-- Injected by viewTracker.js -->
+      </div>
+
+      <!-- ======================================================== -->
+      <!-- Persistent Progression Track, Curve & Transport Bar      -->
+      <!-- ======================================================== -->
+      <div id="legacy-bottom-dock">
+        <section class="vst-section section-timeline">
+        <div class="section-titlebar">
+          <div class="title-left">
+            <span class="sec-label">PATTERN TRACK</span>
+            <span class="sec-hint">숫자키 [1]~[8] 터치로 원샷 연주 / ➕로 새 화음 삽입</span>
+          </div>
+
+          <div class="timeline-transport-bar">
+            <div class="transport-group">
+              <button id="btn-play" class="vst-btn vst-btn-play" title="Spacebar: 자동재생 / 일시정지">
+                <span class="btn-icon">▶</span> PLAY
+              </button>
+              <button id="btn-stop" class="vst-btn vst-btn-stop" disabled>
+                <span class="btn-icon">■</span> STOP
+              </button>
+            </div>
+
+            <div class="transport-group">
+              <div class="vst-control-group">
+                <label for="beats-select">BEATS</label>
+                <select id="beats-select" class="vst-select">
+                  <option value="2">2 Beats (반마디)</option>
+                  <option value="4">4 Beats (한마디)</option>
+                  <option value="1">1 Beat (빠른진행)</option>
+                </select>
+              </div>
+
+              <div class="vst-control-group bpm-box">
+                <label for="bpm-input">BPM <span id="bpm-value" class="bpm-num">90</span></label>
+                <input type="range" id="bpm-input" min="50" max="180" value="90" class="vst-slider">
+              </div>
+            </div>
+
+            <div class="timeline-quick-tools">
+              <button id="btn-undo" class="tool-btn" title="마지막 코드 취소 (Backspace)">↶ Undo</button>
+              <button id="btn-reset" class="tool-btn danger" title="전체 비우기">✕ Clear</button>
+              <button id="btn-copy" class="tool-btn accent" title="코드 진행 텍스트 복사">📋 Copy</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="timeline-track" class="timeline-track-pad-wrapper"></div>
+        <!-- Contour Curve Visualizer & Mapper -->
+        <div id="curve-container" class="curve-rack-container"></div>
+        <div id="inspector-container" class="vst-drawer-pane"></div>
+      </section>
+
+      <!-- Bottom Inversion / Tension / Substitute Rack & Piano Roll -->
+      <div class="vst-bottom-rack">
+        <section class="bottom-panel panel-inspector">
+          <div class="panel-header">
+            <span class="panel-title">CHORD INSPECTOR (전위 / 텐션 / 대리코드 변환)</span>
+          </div>
+          <div id="inversion-controller" class="inversion-controller-body"></div>
+        </section>
+
+        <section class="bottom-panel panel-piano-roll">
+          <div class="panel-header">
+            <span class="panel-title">PIANO ROLL MONITOR</span>
+            <div class="piano-legend-compact">
+              <span class="p-legend bass">🔴 BASS</span>
+              <span class="p-legend chord">🔵 VOICING</span>
+            </div>
+          </div>
+          <div id="piano-container" class="piano-container"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+
+  <!-- Scripts -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
